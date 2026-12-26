@@ -26,7 +26,7 @@ namespace SonicRetro.SonLVL
 				tileList2.Images = tileList1.Images = LevelData.CompChunkBmps;
 				tileList2.ImageWidth = tileList1.ImageWidth = LevelData.Level.ChunkWidth;
 				tileList2.ImageHeight = tileList1.ImageHeight = LevelData.Level.ChunkHeight;
-				replaceChunk.Maximum = findChunk.Maximum = LevelData.Chunks.Count;
+				replaceChunk.Maximum = findChunk.Maximum = LevelData.Chunks.Count - 1;
 				tileList1.SelectedIndex = (int)findChunk.Value;
 				tileList2.SelectedIndex = (int)replaceChunk.Value;
 			}

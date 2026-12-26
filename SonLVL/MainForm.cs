@@ -2593,6 +2593,12 @@ namespace SonicRetro.SonLVL.GUI
 			panel_KeyDown(sender, e);
 		}
 
+		private void CycleChunk(int step)
+		{
+			int count = LevelData.Chunks.Count;
+			ChunkSelector.SelectedIndex = (ChunkSelector.SelectedIndex + step + count) % count;
+		}
+
 		private void foregroundPanel_KeyDown(object sender, KeyEventArgs e)
 		{
 			long hstep = e.Control ? int.MaxValue : e.Shift ? LevelData.Level.ChunkWidth : 16;
@@ -2617,16 +2623,12 @@ namespace SonicRetro.SonLVL.GUI
 					break;
 				case Keys.A:
 					if (!loaded) return;
-					SelectedChunk = (ushort)(SelectedChunk == 0 ? LevelData.Chunks.Count - 1 : SelectedChunk - 1);
-					DrawLevel();
+					CycleChunk(-1);
 					break;
 				case Keys.Z:
 					if (!loaded) return;
 					if (!e.Control)
-					{
-						SelectedChunk = (ushort)(SelectedChunk == LevelData.Chunks.Count - 1 ? 0 : SelectedChunk + 1);
-						DrawLevel();
-					}
+						CycleChunk(1);
 					break;
 				case Keys.C:
 					if (!loaded) return;
@@ -2684,16 +2686,12 @@ namespace SonicRetro.SonLVL.GUI
 					break;
 				case Keys.A:
 					if (!loaded) return;
-					SelectedChunk = (ushort)(SelectedChunk == 0 ? LevelData.Chunks.Count - 1 : SelectedChunk - 1);
-					DrawLevel();
+					CycleChunk(-1);
 					break;
 				case Keys.Z:
 					if (!loaded) return;
 					if (!e.Control)
-					{
-						SelectedChunk = (ushort)(SelectedChunk == LevelData.Chunks.Count - 1 ? 0 : SelectedChunk + 1);
-						DrawLevel();
-					}
+						CycleChunk(1);
 					break;
 				case Keys.C:
 					if (!loaded) return;
@@ -6349,6 +6347,8 @@ namespace SonicRetro.SonLVL.GUI
 							switch (CurrentArtTab)
 							{
 								case ArtTab.Chunks:
+									if (LevelData.Chunks.Count >= LevelData.GetChunkMax())
+										break;
 									LevelData.Chunks.Add(new Chunk());
 									SelectedChunk = (ushort)(LevelData.Chunks.Count - 1);
 									InsertChunk();
@@ -9991,7 +9991,7 @@ namespace SonicRetro.SonLVL.GUI
 					LevelData.ChunkColBmps.RemoveAt(i);
 					LevelData.CompChunkBmps.RemoveAt(i);
 				}
-				ChunkID.Maximum = LevelData.Chunks.Count;
+				ChunkID.Maximum = LevelData.Chunks.Count - 1;
 				ChunkSelector.SelectedIndex = Math.Min(ChunkSelector.SelectedIndex, LevelData.Chunks.Count - 1);
 				LevelData.RemapLayouts((layout, x, y) =>
 				{
